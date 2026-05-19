@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="logout" onclick="logout()">
+OUT
+</button>
+
+<div class="container">
+
+<h2>🔥 MENU 🔥</h2>
+
+<div class="card" onclick="go('jasteb.html')">
+💌 JASTEB
+</div>
+
+<div class="card vip" onclick="go('vip.html')">
+👑 JASTEB VIP
+</div>
+
+<div class="card full" onclick="go('panel.html')">
+🖥️ SEWA PANEL
+</div>
+
+</div>
+
+<script>
+
+function go(x){
+location.href=x;
+}
+
+function logout(){
+localStorage.clear();
+location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

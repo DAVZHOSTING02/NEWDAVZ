@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SEWA PANEL</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+180deg,
+#020617,
+#0f172a,
+#111827
+);
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* LOADING */
+
+#loading{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#020617;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:99999;
+
+}
+
+.loadingBox{
+
+width:170px;
+
+padding:20px;
+
+border-radius:22px;
+
+background:
+linear-gradient(
+135deg,
+#111827,
+#1e293b
+);
+
+text-align:center;
+
+box-shadow:
+0 0 25px rgba(59,130,246,.4);
+
+}
+
+.loadingLogo{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#60a5fa;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 12px #60a5fa,
+0 0 25px #60a5fa;
+
+}
+
+.loadingBar{
+
+width:100%;
+height:10px;
+
+background:#1f2937;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.loadingFill{
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#60a5fa
+);
+
+animation:load 1s linear;
+
+}
+
+@keyframes load{
+
+from{
+width:0%;
+}
+
+to{
+width:100%;
+}
+
+}
+
+.loadingText{
+
+margin-top:12px;
+
+font-size:12px;
+
+color:#cbd5e1;
+
+}
+
+/* STATUS */
+
+.serverStatus{
+
+margin:15px 20px;
+
+font-weight:bold;
+
+font-size:15px;
+
+padding:12px;
+
+border-radius:16px;
+
+background:
+rgba(255,255,255,.05);
+
+text-align:center;
+
+box-shadow:
+0 0 12px rgba(59,130,246,.2);
+
+}
+
+/* CONTAINER */
+
+.container{
+
+padding:20px;
+
+}
+
+/* TITLE */
+
+.title{
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:bold;
+
+margin-bottom:25px;
+
+background:
+linear-gradient(
+90deg,
+#60a5fa,
+#a855f7,
+#ec4899
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* CARD */
+
+.card{
+
+background:
+linear-gradient(
+135deg,
+rgba(30,41,59,.95),
+rgba(15,23,42,.95)
+);
+
+padding:18px;
+
+border-radius:24px;
+
+margin-bottom:18px;
+
+border:
+1px solid rgba(255,255,255,.06);
+
+box-shadow:
+0 0 15px rgba(59,130,246,.18);
+
+transition:.2s;
+
+}
+
+.card:active{
+
+transform:scale(.97);
+
+}
+
+.stok{
+
+margin-top:10px;
+
+font-size:14px;
+
+font-weight:bold;
+
+color:#60a5fa;
+
+}
+
+/* INFO */
+
+#info{
+
+margin-top:15px;
+
+margin-bottom:15px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:#93c5fd;
+
+}
+
+/* BUTTON */
+
+.btn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:18px;
+
+margin-top:14px;
+
+font-size:15px;
+
+font-weight:bold;
+
+color:white;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+.btn:active{
+
+transform:scale(.96);
+
+}
+
+.pay{
+
+background:
+linear-gradient(
+90deg,
+#dc2626,
+#ef4444
+);
+
+}
+
+.buy{
+
+background:
+linear-gradient(
+90deg,
+#16a34a,
+#22c55e
+);
+
+}
+
+.wa{
+
+background:
+linear-gradient(
+90deg,
+#0f766e,
+#14b8a6
+);
+
+}
+
+.take{
+
+background:
+linear-gradient(
+90deg,
+#9333ea,
+#c084fc
+);
+
+}
+
+/* STATUS ORDER */
+
+.pending{
+
+color:#facc15;
+font-weight:bold;
+
+}
+
+.done{
+
+color:#22c55e;
+font-weight:bold;
+
+}
+
+.cancel{
+
+color:#ef4444;
+font-weight:bold;
+
+}
+
+/* ORDER */
+
+.orderItem{
+
+background:
+rgba(255,255,255,.04);
+
+padding:18px;
+
+border-radius:22px;
+
+margin-top:18px;
+
+border:
+1px solid rgba(255,255,255,.06);
+
+}
+
+.orderItem div{
+
+margin-top:8px;
+
+font-size:14px;
+
+word-break:break-word;
+
+}
+
+/* CODE */
+
+.codeBox{
+
+margin-top:14px;
+
+padding:14px;
+
+border-radius:16px;
+
+background:
+rgba(255,255,255,.05);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+gap:10px;
+
+font-weight:bold;
+
+color:#60a5fa;
+
+}
+
+.copyBtn{
+
+padding:8px 14px;
+
+border:none;
+
+border-radius:12px;
+
+font-weight:bold;
+
+color:white;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#3b82f6
+);
+
+}
+
+/* QRIS */
+
+.qrisPopup{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+rgba(0,0,0,.75);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+}
+
+.qrisContent{
+
+width:85%;
+
+padding:20px;
+
+border-radius:24px;
+
+background:
+linear-gradient(
+135deg,
+#7f1d1d,
+#991b1b,
+#450a0a
+);
+
+text-align:center;
+
+}
+
+.qrisTitle{
+
+font-size:22px;
+
+font-weight:bold;
+
+margin-bottom:18px;
+
+}
+
+.qrisImage{
+
+width:100%;
+
+border-radius:18px;
+
+margin-bottom:18px;
+
+}
+
+/* NOTIF */
+
+.notif{
+
+position:fixed;
+
+bottom:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+padding:14px 20px;
+
+border-radius:18px;
+
+font-weight:bold;
+
+font-size:14px;
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#3b82f6
+);
+
+z-index:99999;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div id="loading">
+
+<div class="loadingBox">
+
+<div class="loadingLogo">
+
+DAVZ HOSTING
+
+</div>
+
+<div class="loadingBar">
+
+<div class="loadingFill"></div>
+
+</div>
+
+<div class="loadingText">
+
+PLEASE WAIT...
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STATUS SERVER -->
+
+<div id="statusServer"
+class="serverStatus">
+
+MEMUAT...
+
+</div>
+
+<div class="container">
+
+<div class="title">
+
+⚡ SEWA PANEL ⚡
+
+</div>
+
+<!-- CARD -->
+
+<div class="card"
+id="btn1"
+onclick="pilih('MAX 1 GMAIL',12000)">
+
+12K = MAX 1 GMAIL
+
+<div class="stok"
+id="stok1">
+
+STOK : 0
+
+</div>
+
+</div>
+
+<div class="card"
+id="btn2"
+onclick="pilih('MAX 2 GMAIL',17000)">
+
+17K = MAX 2 GMAIL
+
+<div class="stok"
+id="stok2">
+
+STOK : 0
+
+</div>
+
+</div>
+
+<div class="card"
+id="btn3"
+onclick="pilih('MAX 3 GMAIL',20000)">
+
+20K = MAX 3 GMAIL
+
+<div class="stok"
+id="stok3">
+
+STOK : 0
+
+</div>
+
+</div>
+
+<h3 id="info"></h3>
+
+<button class="btn pay"
+onclick="openQris()">
+
+PAYMENT 💳
+
+</button>
+
+<button class="btn buy"
+onclick="beli()">
+
+BELI PANEL ⚡
+
+</button>
+
+<button class="btn wa"
+onclick="wa()">
+
+KIRIM BUKTI TF 📩
+
+</button>
+
+<h2 style="margin-top:28px;">
+
+📦 STATUS ORDER
+
+</h2>
+
+<div id="history"></div>
+
+</div>
+
+<!-- QRIS -->
+
+<div class="qrisPopup"
+id="qrisPopup">
+
+<div class="qrisContent">
+
+<div class="qrisTitle">
+
+PAYMENT QRIS
+
+</div>
+
+<img
+src="qris.jpg"
+class="qrisImage">
+
+<button
+class="btn buy"
+onclick="closeQris()">
+
+TUTUP
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let paket='';
+let harga=0;
+
+/* LOADING */
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.getElementById(
+'loading'
+).style.display='none';
+
+},1000);
+
+});
+
+/* NOTIF */
+
+function notif(text){
+
+const div=
+document.createElement('div');
+
+div.className='notif';
+
+div.innerText=text;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+
+div.remove();
+
+},2200);
+
+}
+
+/* PILIH */
+
+function pilih(r,h){
+
+paket=r;
+harga=h;
+
+document.getElementById(
+'info'
+).innerText=
+
+`${r} | Rp.${h}`;
+
+}
+
+/* QRIS */
+
+function openQris(){
+
+document.getElementById(
+'qrisPopup'
+).style.display='flex';
+
+}
+
+function closeQris(){
+
+document.getElementById(
+'qrisPopup'
+).style.display='none';
+
+}
+
+/* WA */
+
+function wa(){
+
+location.href=
+'https://wa.me/6283861050110';
+
+}
+
+/* COPY */
+
+function copyCode(code){
+
+navigator.clipboard.writeText(code);
+
+notif('✅ CODE DISALIN');
+
+}
+
+/* AMBIL PANEL */
+
+function ambilPanel(code){
+
+const text =
+
+`MIN AMBIL PANEL%0A%0A`+
+
+`CODE PEMBAYARAN : ${code}`;
+
+location.href=
+
+`https://wa.me/6283861050110?text=${text}`;
+
+}
+
+/* STOK */
+
+async function loadStok(){
+
+try{
+
+const req =
+await fetch('/stock')
+
+const data =
+await req.json()
+
+for(let i=1;i<=3;i++){
+
+const stok =
+document.getElementById(`stok${i}`)
+
+const btn =
+document.getElementById(`btn${i}`)
+
+if(Number(data[`stok${i}`])<=0){
+
+stok.innerHTML='OUT OF STOK'
+
+stok.style.color='#ef4444'
+
+btn.style.opacity='.5'
+
+}else{
+
+stok.innerHTML=
+'STOK : '+data[`stok${i}`]
+
+stok.style.color='#60a5fa'
+
+btn.style.opacity='1'
+
+}
+
+}
+
+}catch(err){
+
+console.log(err)
+
+}
+
+}
+
+/* BELI */
+
+async function beli(){
+
+if(!paket){
+
+notif('❌ PILIH PANEL DULU');
+
+return;
+
+}
+
+const req=
+await fetch('/order',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+buyer:
+localStorage.getItem('email'),
+
+layanan:paket,
+
+harga
+
+})
+
+});
+
+const res=
+await req.json();
+
+if(res.msg==='out'){
+
+notif('❌ STOK HABIS');
+
+return;
+
+}
+
+if(res.msg==='server_off'){
+
+notif('🔴 SERVER OFF');
+
+return;
+
+}
+
+notif('✅ PESANAN BERHASIL');
+
+loadHistory();
+
+loadStok();
+
+}
+
+/* HISTORY */
+
+async function loadHistory(){
+
+const req=
+await fetch('/orders');
+
+const data=
+await req.json();
+
+const my=
+data.filter(
+x=>
+
+x.buyer===
+
+localStorage.getItem('email')
+
+&&
+
+x.layanan.includes('MAX')
+
+);
+
+let html='';
+
+my.reverse().forEach(x=>{
+
+html+=`
+
+<div class="orderItem">
+
+<div>👤 Buyer : ${x.buyer}</div>
+
+<div>📦 Layanan : ${x.layanan}</div>
+
+<div>💰 Harga : Rp.${x.harga}</div>
+
+<div>📅 Tanggal : ${x.date}</div>
+
+<div>🕒 Jam : ${x.time}</div>
+
+<div>📌 Order : #${x.number}</div>
+
+<div>
+
+📍 Status :
+
+<span class="${x.status}">
+
+${x.status.toUpperCase()}
+
+</span>
+
+</div>
+
+<div class="codeBox">
+
+<span>${x.code}</span>
+
+<button
+class="copyBtn"
+onclick="copyCode('${x.code}')">
+
+SALIN
+
+</button>
+
+</div>
+
+${
+x.status==='done'
+
+?
+
+`
+
+<button
+class="btn take"
+onclick="ambilPanel('${x.code}')">
+
+AMBIL PANEL
+
+</button>
+
+`
+
+:''
+
+}
+
+</div>
+
+`;
+
+});
+
+document.getElementById(
+'history'
+).innerHTML=
+
+html ||
+
+'<div class="orderItem">Belum ada order 😒</div>';
+
+}
+
+/* START */
+
+window.onload=async function(){
+
+const req =
+await fetch('/server-status');
+
+const server =
+await req.json();
+
+const statusText =
+document.getElementById(
+'statusServer'
+);
+
+if(server.status==='off'){
+
+statusText.innerHTML=
+'🔴 SERVER OFF';
+
+document.querySelectorAll(
+'button'
+).forEach(btn=>{
+
+btn.disabled=true;
+
+btn.style.opacity='.5';
+
+});
+
+notif('🔴 SERVER SEDANG OFF');
+
+}else{
+
+statusText.innerHTML=
+'🟢 SERVER AKTIF';
+
+}
+
+loadHistory();
+
+loadStok();
+
+};
+
+</script>
+
+</body>
+</html>

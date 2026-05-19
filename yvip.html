@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>VIP</title>
+</head>
+<body>
+
+<div class="container">
+
+<h2>👑 VIP 👑</h2>
+
+<div class="card vip" onclick="pilih('190+ RESS',20000)">
+20K = 190+RESS
+</div>
+
+<div class="card vip" onclick="pilih('500+ RESS',50000)">
+50K = 500+RESS
+</div>
+
+<div class="card vip" onclick="pilih('1K+ RESS',100000)">
+100K = 1K+RESS
+</div>
+
+<input type="email"
+id="gmail"
+placeholder="Masukkan Gmail Ress">
+
+<h3 id="info"></h3>
+
+<button class="btn paymentBtn" onclick="payment()">
+PAYMENT 💳
+</button>
+
+<button class="btn" onclick="beli()">
+BAYAR 💸
+</button>
+
+<button class="btn wa" onclick="wa()">
+KIRIM BUKTI 📩
+</button>
+
+<div class="statusBox">
+
+<div>
+STATUS :
+<span id="status" class="pending">
+PENDING
+</span>
+</div>
+
+<div>
+RESS :
+<span id="ress">
+-
+</span>
+</div>
+
+<div>
+HARGA :
+<span id="harga">
+-
+</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let paket=localStorage.getItem("vip_paket") || '';
+let harga=localStorage.getItem("vip_harga") || 0;
+
+document.getElementById("gmail").value=
+localStorage.getItem("vip_gmail") || '';
+
+if(paket){
+
+document.getElementById("info").innerText=
+`${paket} | Rp.${harga}`;
+
+document.getElementById("ress").innerText=
+paket;
+
+document.getElementById("harga").innerText=
+`Rp.${harga}`;
+
+}
+
+function pilih(r,h){
+
+paket=r;
+harga=h;
+
+localStorage.setItem("vip_paket",r);
+localStorage.setItem("vip_harga",h);
+
+document.getElementById("info").innerText=
+`${r} | Rp.${h}`;
+
+document.getElementById("ress").innerText=r;
+
+document.getElementById("harga").innerText=
+`Rp.${h}`;
+
+}
+
+async function beli(){
+
+const gmail=document.getElementById("gmail").value;
+
+localStorage.setItem("vip_gmail",gmail);
+
+if(!gmail.toLowerCase().endsWith("@gmail.com")){
+alert("Masukkan gmail valid");
+return;
+}
+
+if(harga==0){
+alert("Pilih paket dulu");
+return;
+}
+
+const req=await fetch('/order',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+buyer:localStorage.getItem('email'),
+
+gmail,
+
+layanan:`VIP ${paket}`,
+
+harga
+
+})
+
+});
+
+const res=await req.json();
+
+alert(res.message);
+
+}
+
+function payment(){
+location.href='https://sites.google.com/view/davzpayment';
+}
+
+function wa(){
+location.href='https://wa.me/6283861050110';
+}
+
+setInterval(async()=>{
+
+const req=await fetch('/orders');
+
+const data=await req.json();
+
+const my=data.find(
+x=>x.buyer==localStorage.getItem('email')
+);
+
+if(my){
+
+const st=document.getElementById("status");
+
+st.innerText=my.status.toUpperCase();
+
+st.className=my.status;
+
+}
+
+},3000);
+let paket=localStorage.getItem("jasteb_paket") || '';
+let harga=localStorage.getItem("jasteb_harga") || 0;
+
+document.getElementById("gmail").value=
+localStorage.getItem("jasteb_gmail") || '';
+
+if(paket){
+
+document.getElementById("info").innerText=
+`${paket} | Rp.${harga}`;
+
+document.getElementById("ress").innerText=paket;
+
+document.getElementById("harga").innerText=
+`Rp.${harga}`;
+
+}
+</script>
+
+</body>
+</html>

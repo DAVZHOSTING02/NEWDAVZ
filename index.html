@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>DAVZ JASTEB</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<style>
+
+.authBox{
+
+width:92%;
+max-width:380px;
+
+margin:auto;
+margin-top:90px;
+
+padding:25px;
+
+border-radius:24px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.05);
+
+backdrop-filter:blur(14px);
+
+box-shadow:
+0 0 30px rgba(0,0,0,.25);
+
+}
+
+.logoAuth{
+
+text-align:center;
+
+font-size:32px;
+
+font-weight:bold;
+
+margin-bottom:10px;
+
+background:
+linear-gradient(
+90deg,
+#60a5fa,
+#ff4d6d
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 20px rgba(59,130,246,.25);
+
+}
+
+.subAuth{
+
+text-align:center;
+
+opacity:.7;
+
+font-size:14px;
+
+margin-bottom:24px;
+
+}
+
+.inputBox{
+
+margin-top:16px;
+
+}
+
+.inputBox input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:16px;
+
+font-size:15px;
+
+color:white;
+
+background:
+rgba(255,255,255,.06);
+
+border:
+1px solid rgba(255,255,255,.05);
+
+box-shadow:
+0 0 15px rgba(0,0,0,.12);
+
+transition:.25s;
+
+}
+
+.inputBox input:focus{
+
+border:
+1px solid rgba(59,130,246,.35);
+
+box-shadow:
+0 0 20px rgba(59,130,246,.20);
+
+}
+
+.inputBox input::placeholder{
+
+color:
+rgba(255,255,255,.5);
+
+}
+
+.authBtn{
+
+margin-top:20px;
+
+}
+
+.switchText{
+
+margin-top:18px;
+
+text-align:center;
+
+font-size:14px;
+
+opacity:.85;
+
+}
+
+.switchText span{
+
+color:#60a5fa;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.formPage{
+
+display:none;
+
+animation:fade .3s ease;
+
+}
+
+.activeForm{
+
+display:block;
+
+}
+
+.notif{
+
+position:fixed;
+
+top:20px;
+left:50%;
+
+transform:
+translateX(-50%);
+
+padding:14px 22px;
+
+border-radius:16px;
+
+font-weight:bold;
+
+background:#111827;
+
+z-index:99999;
+
+box-shadow:
+0 0 25px rgba(59,130,246,.25);
+
+animation:notif .25s ease;
+
+}
+
+@keyframes notif{
+
+from{
+
+opacity:0;
+
+transform:
+translateX(-50%)
+translateY(-10px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateX(-50%)
+translateY(0);
+
+}
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(10px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div id="loading">
+
+<div class="loadingBox">
+
+<div class="loadingLogo">
+DAVZ JASTEB
+</div>
+
+<div class="loadingBar">
+<div class="loadingFill"></div>
+</div>
+
+<div class="loadingText">
+PLEASE WAIT...
+</div>
+
+</div>
+
+</div>
+
+<div class="authBox">
+
+<div class="logoAuth">
+DAVZ JASTEB
+</div>
+
+<div class="subAuth">
+Welcome Back
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginPage"
+class="formPage activeForm">
+
+<div class="inputBox">
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Masukkan Email">
+
+</div>
+
+<div class="inputBox">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Masukkan Password">
+
+</div>
+
+<button class="btn authBtn"
+onclick="login()">
+
+LOGIN 🚀
+
+</button>
+
+<div class="switchText">
+
+Belum punya akun?
+
+<span onclick="showRegister()">
+
+Register
+
+</span>
+
+</div>
+
+</div>
+
+<!-- REGISTER -->
+
+<div id="registerPage"
+class="formPage">
+
+<div class="inputBox">
+
+<input
+type="email"
+id="regEmail"
+placeholder="Masukkan Email">
+
+</div>
+
+<div class="inputBox">
+
+<input
+type="password"
+id="regPassword"
+placeholder="Masukkan Password">
+
+</div>
+
+<button class="btn authBtn"
+onclick="register()">
+
+REGISTER ✨
+
+</button>
+
+<div class="switchText">
+
+Sudah punya akun?
+
+<span onclick="showLogin()">
+
+Login
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.getElementById(
+'loading'
+).style.display='none';
+
+},1000);
+
+});
+
+function notif(text){
+
+const div=
+document.createElement('div');
+
+div.className='notif';
+
+div.innerText=text;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+
+div.remove();
+
+},2200);
+
+}
+
+function showRegister(){
+
+document.getElementById(
+'loginPage'
+).classList.remove(
+'activeForm'
+);
+
+document.getElementById(
+'registerPage'
+).classList.add(
+'activeForm'
+);
+
+}
+
+function showLogin(){
+
+document.getElementById(
+'registerPage'
+).classList.remove(
+'activeForm'
+);
+
+document.getElementById(
+'loginPage'
+).classList.add(
+'activeForm'
+);
+
+}
+
+function login(){
+
+const email=
+document.getElementById(
+'loginEmail'
+).value;
+
+const password=
+document.getElementById(
+'loginPassword'
+).value;
+
+if(!email || !password){
+
+notif(
+'❌ Isi semua dulu'
+);
+
+return;
+
+}
+
+localStorage.setItem(
+'email',
+email
+);
+
+notif(
+'✅ Login berhasil'
+);
+
+setTimeout(()=>{
+
+location.href=
+'dashboard.html';
+
+},1000);
+
+}
+
+function register(){
+
+const email=
+document.getElementById(
+'regEmail'
+).value;
+
+const password=
+document.getElementById(
+'regPassword'
+).value;
+
+if(!email || !password){
+
+notif(
+'❌ Isi semua dulu'
+);
+
+return;
+
+}
+
+localStorage.setItem(
+'email',
+email
+);
+
+notif(
+'✅ Register berhasil'
+);
+
+setTimeout(()=>{
+
+location.href=
+'dashboard.html';
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>

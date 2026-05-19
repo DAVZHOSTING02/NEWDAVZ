@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>VIP</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<style>
+
+/* VIP TEXT */
+
+.vipTop{
+
+margin-top:10px;
+margin-bottom:18px;
+
+padding:14px;
+
+border-radius:18px;
+
+background:
+rgba(15,23,42,.88);
+
+border:
+1px solid rgba(255,255,255,.06);
+
+color:#f8fafc;
+
+font-weight:700;
+
+line-height:30px;
+
+text-align:center;
+
+box-shadow:
+0 0 18px rgba(168,85,247,.18);
+
+}
+
+/* INPUT */
+
+.gmailBox{
+
+margin-top:18px;
+
+padding:14px;
+
+border-radius:20px;
+
+background:
+rgba(15,23,42,.95);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+box-shadow:
+0 0 18px rgba(168,85,247,.16);
+
+}
+
+.gmailInput{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:14px;
+
+background:
+rgba(30,41,59,.92);
+
+color:white;
+
+font-size:15px;
+
+font-weight:700;
+
+box-sizing:border-box;
+
+}
+
+.gmailInput::placeholder{
+
+color:#94a3b8;
+
+}
+
+/* CARD */
+
+.vipCard{
+
+position:relative;
+
+overflow:hidden;
+
+border:
+1px solid rgba(168,85,247,.25);
+
+background:
+linear-gradient(
+135deg,
+rgba(88,28,135,.88),
+rgba(30,41,59,.96)
+);
+
+}
+
+.vipCard::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.18),
+transparent
+);
+
+transition:.5s;
+
+}
+
+.vipCard:active::before{
+
+left:100%;
+
+}
+
+/* STATUS */
+
+.statusBox{
+
+margin-top:12px;
+
+padding:14px;
+
+border-radius:16px;
+
+background:
+rgba(15,23,42,.88);
+
+border:
+1px solid rgba(255,255,255,.07);
+
+line-height:30px;
+
+font-weight:700;
+
+color:#e2e8f0;
+
+}
+
+.orderRow{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:10px;
+
+}
+
+/* DONE */
+
+.doneNotif{
+
+margin-top:15px;
+
+padding:12px;
+
+border-radius:14px;
+
+background:
+rgba(168,85,247,.14);
+
+border:
+1px solid rgba(168,85,247,.35);
+
+color:#d8b4fe;
+
+font-weight:700;
+
+text-align:center;
+
+}
+
+/* EMPTY */
+
+.emptyOrder{
+
+padding:18px;
+
+border-radius:16px;
+
+margin-top:14px;
+
+text-align:center;
+
+background:
+rgba(15,23,42,.85);
+
+color:#94a3b8;
+
+font-weight:700;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- LOADING -->
+
+<div id="loading">
+
+<div class="loadingBox">
+
+<div class="loadingLogo">
+DAVZ VIP
+</div>
+
+<div class="loadingBar">
+<div class="loadingFill"></div>
+</div>
+
+<div class="loadingText">
+PLEASE WAIT...
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTAINER -->
+
+<div class="container">
+
+<h2>
+👑 JASTEB VIP 👑
+</h2>
+
+<div class="vipTop">
+
+✨ FAST PROCESS  
+✨ PRIORITAS  
+✨ HIGH QUALITY
+
+</div>
+
+<!-- CARD -->
+
+<div class="card vipCard"
+onclick="pilih('190+RESS',20000)">
+
+20K = 190+RESS
+
+</div>
+
+<div class="card vipCard"
+onclick="pilih('500+RESS',50000)">
+
+50K = 500+RESS
+
+</div>
+
+<div class="card vipCard"
+onclick="pilih('1K+RESS',100000)">
+
+100K = 1K+RESS
+
+</div>
+
+<!-- INPUT -->
+
+<div class="gmailBox">
+
+<input
+type="email"
+id="gmail"
+class="gmailInput"
+placeholder="Masukkan Gmail Ress">
+
+</div>
+
+<!-- INFO -->
+
+<h3 id="info"></h3>
+
+<!-- BUTTON -->
+
+<button class="btn paymentBtn"
+onclick="payment()">
+
+PAYMENT 💳
+
+</button>
+
+<button class="btn"
+onclick="beli()">
+
+BAYAR 💸
+
+</button>
+
+<button class="btn wa"
+onclick="wa()">
+
+KIRIM BUKTI 📩
+
+</button>
+
+<!-- STATUS -->
+
+<h2 style="margin-top:25px;">
+
+📦 STATUS ORDER
+
+</h2>
+
+<div id="history"></div>
+
+</div>
+
+<!-- QRIS -->
+
+<div class="qrisPopup"
+id="qrisPopup">
+
+<div class="qrisContent">
+
+<div class="qrisTitle">
+
+PAYMENT QRIS
+
+</div>
+
+<img
+src="qris.jpg"
+class="qrisImage">
+
+<button class="btn"
+onclick="tutupQris()">
+
+TUTUP
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let paket='';
+let harga=0;
+
+/* NOTIF */
+
+function notif(text){
+
+const div=
+document.createElement('div');
+
+div.className='notif';
+
+div.innerText=text;
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+
+div.remove();
+
+},2200);
+
+}
+
+/* PILIH */
+
+function pilih(r,h){
+
+paket=r;
+
+harga=h;
+
+document.getElementById(
+'info'
+).innerText=
+
+`${r} | Rp.${h}`;
+
+}
+
+/* QRIS */
+
+function payment(){
+
+document.getElementById(
+'qrisPopup'
+).style.display='flex';
+
+}
+
+function tutupQris(){
+
+document.getElementById(
+'qrisPopup'
+).style.display='none';
+
+}
+
+/* WA */
+
+function wa(){
+
+location.href=
+'https://wa.me/6283861050110';
+
+}
+
+/* COPY */
+
+function copyCode(code){
+
+navigator.clipboard.writeText(
+code
+);
+
+notif(
+'✅ CODE DISALIN'
+);
+
+}
+
+/* BELI */
+
+async function beli(){
+
+const gmail=
+document.getElementById(
+'gmail'
+).value.trim();
+
+if(!gmail){
+
+notif(
+'❌ Masukkan Gmail'
+);
+
+return;
+
+}
+
+if(!paket){
+
+notif(
+'❌ Pilih paket dulu'
+);
+
+return;
+
+}
+
+try{
+
+const req=
+await fetch('/order',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+buyer:
+localStorage.getItem(
+'email'
+),
+
+gmail,
+
+layanan:
+`VIP ${paket}`,
+
+harga
+
+})
+
+});
+
+const res=
+await req.json();
+
+if(res.msg==='out'){
+
+notif(
+'❌ OUT OF STOCK'
+);
+
+return;
+
+}
+
+notif(
+'✅ PESANAN BERHASIL'
+);
+
+document.getElementById(
+'gmail'
+).value='';
+
+loadHistory();
+
+}catch(err){
+
+notif(
+'❌ SERVER ERROR'
+);
+
+}
+
+}
+
+/* HISTORY */
+
+async function loadHistory(){
+
+try{
+
+const req=
+await fetch('/orders');
+
+const data=
+await req.json();
+
+const my=
+data.filter(
+x=>
+
+x.buyer===
+
+localStorage.getItem(
+'email'
+)
+
+&&
+
+x.layanan
+
+&&
+
+x.layanan.includes(
+'VIP'
+)
+
+);
+
+let html='';
+
+my.reverse().forEach(x=>{
+
+html+=`
+
+<div class="orderItem">
+
+<div class="orderTitle">
+
+👑 STATUS VIP
+
+</div>
+
+<div class="statusBox">
+
+<div class="orderRow">
+
+<div>STATUS</div>
+
+<div>
+
+<span class="${x.status}">
+
+${x.status.toUpperCase()}
+
+</span>
+
+</div>
+
+</div>
+
+<div class="orderRow">
+
+<div>RESS</div>
+
+<div>
+
+${x.layanan}
+
+</div>
+
+</div>
+
+<div class="orderRow">
+
+<div>GMAIL</div>
+
+<div>
+
+${x.gmail}
+
+</div>
+
+</div>
+
+<div class="orderRow">
+
+<div>HARGA</div>
+
+<div>
+
+Rp.${x.harga}
+
+</div>
+
+</div>
+
+<div class="orderRow">
+
+<div>TANGGAL</div>
+
+<div>
+
+${x.date}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="codeBox">
+
+${x.code}
+
+<button
+class="copyBtn"
+onclick="copyCode('${x.code}')">
+
+SALIN
+
+</button>
+
+</div>
+
+${
+x.status==='done'
+
+?
+
+`<div class="doneNotif">
+
+👑 VIP AKAN MASUK
+5-15 MENIT
+
+</div>`
+
+:''
+
+}
+
+</div>
+
+`;
+
+});
+
+document.getElementById(
+'history'
+).innerHTML=
+
+html ||
+
+`
+
+<div class="emptyOrder">
+
+Belum ada pesanan 😒
+
+</div>
+
+`;
+
+}catch(err){
+
+console.log(err);
+
+}
+
+}
+
+window.onload=function(){
+
+loadHistory();
+
+};
+
+/* AUTO REFRESH */
+
+setInterval(()=>{
+
+loadHistory();
+
+},5000);
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.getElementById(
+'loading'
+).style.display='none';
+
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
